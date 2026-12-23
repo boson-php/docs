@@ -89,10 +89,10 @@ if ($event->isPropagationStopped) {
 
 
 Each event also contains the timestamp `Event::$time` read-only property 
-of the event creation. The property contain an int32 value of UNIX timestamp.
+of the event creation. The property contain an int value of nanoseconds.
 
 ```php
-echo date('d-m-Y', $event->time); // string("06-05-2025")
+echo $event->time; // int(1408620137800)
 ```
 
 ### Cancellation
@@ -192,8 +192,7 @@ $subscription = $app->addEventListener($event, $callback);
 $subscription->cancel();
 ```
 
-> The `EventListenerProviderInterface::on()` method also returns 
-> a subscription object.
+> The `on()` method also returns a subscription object.
 > 
 > ```php
 > $subscription = $app->on(function (Event $e) { ... });

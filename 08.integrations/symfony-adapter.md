@@ -20,7 +20,7 @@ composer require boson-php/symfony-http-bridge
 **Requirements:**
 
 * `PHP ^8.4`
-* `symfony/http-foundation ^6.4|^7.0`
+* `symfony/http-foundation ^6.4|^7.0|^8.0`
 
 ## Usage
 

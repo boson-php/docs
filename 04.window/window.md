@@ -64,7 +64,7 @@ $window->title = 'New Window Title!';
 {.warning}
 
 > Window title change also fires a 
-> [corresponding event](../05.webview-apis/webview.md#title-changed-event) that 
+> [corresponding event](../05.webview/webview-events.md#title-changed-event) that 
 > can be subscribed to using the [event system](../02.architecture/events.md).
 
 
@@ -269,7 +269,7 @@ in webview. So the result with different decorations will look like this.
 
 ![Default](/assets/window-decorations-normal.png)
 
-**DarkMode***
+**DarkMode**
 
 ![Dark Mode](/assets/window-decorations-dark-mode.png)
 
@@ -480,7 +480,7 @@ $window->startResize(Boson\Window\WindowCorner::BottomLeft);
 ```php
 $app = new Boson\Application();
 
-$app->webview->functions->bind('resize', function () use ($app) {
+$app->webview->bindings->bind('resize', function () use ($app) {
     $app->window->startResize(
         Boson\Window\WindowCorner::BottomRight,
     );
@@ -553,7 +553,7 @@ $window->startDrag();
 ```php
 $app = new Boson\Application();
 
-$app->webview->functions->bind('drag', function () use ($app) {
+$app->webview->bindings->bind('drag', function () use ($app) {
     $app->window->startDrag();
 });
 
@@ -736,7 +736,7 @@ comparison and conversion to scalars.
 
 ```php
 if ($window1->id->equals($window2->id)) {
-    echo sprintf('The %s is equals to %s', $window1, $window2);
+    echo sprintf('The %s is equals to %s', $window1->id, $window2->id);
 }
 ```
 

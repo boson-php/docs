@@ -19,7 +19,7 @@ flowchart
     Application["Boson\Application"]
     WindowManager["Boson\Window\Manager\WindowManager"]
     Window["Boson\Window\Window"]
-    WebView["Boson\Window\WebView"]
+    WebView["Boson\WebView\WebView"]
 ```
 
 You can subscribe to a specific event at any level, receiving all the 

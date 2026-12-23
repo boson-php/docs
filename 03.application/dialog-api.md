@@ -82,7 +82,7 @@ foreach ($app->dialog->selectFiles() as $file) {
 }
 ```
 
-Just like with [single file selection](../03.application/dialog-api.md#select-file), 
+Just like with [single file selection](../03.application/dialog-api.md#select-a-file), 
 this method takes two optional arguments with a `$directory` and a `$filter`.
 
 ```php
@@ -97,7 +97,7 @@ $files = $app->dialog->selectFiles(
 ## Select A Directory
 
 To call the dialog window with directory selection, call the `selectDirectory`
-method. Unlike [file selection](../03.application/dialog-api.md#select-file), 
+method. Unlike [file selection](../03.application/dialog-api.md#select-a-file), 
 this dialog allows you to select only a specific directory.
 
 ```php
@@ -110,7 +110,7 @@ if ($directory !== null) {
 }
 ```
 
-Just like with [single file selection](../03.application/dialog-api.md#select-file), 
+Just like with [single file selection](../03.application/dialog-api.md#select-a-file), 
 this method takes two optional arguments with a `$directory` and a `$filter`.
 
 ```php
@@ -135,7 +135,7 @@ foreach ($app->dialog->selectDirectories() as $directory) {
 }
 ```
 
-Just like with [single file selection](../03.application/dialog-api.md#select-file), 
+Just like with [single file selection](../03.application/dialog-api.md#select-a-file), 
 this method takes two optional arguments with a `$directory` and a `$filter`.
 
 ```php

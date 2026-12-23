@@ -3,12 +3,13 @@
 The API provides the ability to create alerts (message boxes) with
 custom messages.
 
+| WebView2 (Windows) | WebKitGtk (Linux) | QT (Linux) | WebKit (macOS) |
+|--------------------|-------------------|------------|----------------|
+| ✔                  | ✘                 | ✘          | ✔              |
+
 > This extension is NOT included by default in the `boson-php/runtime`
 > and must be installed separately.
 {.note}
-
-> Linux is currently not supported and will throw an exception.
-{.linux}
 
 ## Installation
 
@@ -124,4 +125,3 @@ The `icon` can contain one of the following possible values:
 
 - `Boson\Api\Alert\AlertIcon::Error` – Error system icon
   ![Error](https://habrastorage.org/webt/dr/mj/pb/drmjpbh_ume5zprtufyc2_dgu1u.png)
-

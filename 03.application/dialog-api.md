@@ -3,7 +3,11 @@
 The API provides functionality for interacting with files and
 directories through dialog windows.
 
-> This is a **built-in** extension and does not require separate installation.
+| WebView2 (Windows) | WebKitGtk (Linux) | QT (Linux) | WebKit (macOS) |
+|--------------------|-------------------|------------|----------------|
+| ✔                  | ✔                 | ✔          | ✔              |
+
+> This is a **built-in** extension and does not require a separate installation.
 >
 > To disable the extension, remove `Boson\Api\Dialog\DialogExtension`
 > from the list of extensions.
@@ -20,7 +24,8 @@ $app = new Boson\Application();
 $app->dialog; // Access to Dialog API
 ```
 
-## Select File
+
+## Select A File
 
 To select a single file from the file system, use the `selectFile` method. 
 The method will return the path to the file as a `string` after it is selected. 
@@ -62,7 +67,8 @@ $image = $app->dialog->selectFile(
 );
 ```
 
-## Select Multiple Files
+
+## Multiple Files
 
 If you need to select multiple files, you should use the `selectFiles` method.
 The method always returns an `array` of the selected files, and if the process 
@@ -87,7 +93,8 @@ $files = $app->dialog->selectFiles(
 );
 ```
 
-## Select Directory
+
+## Select A Directory
 
 To call the dialog window with directory selection, call the `selectDirectory`
 method. Unlike [file selection](../03.application/dialog-api.md#select-file), 

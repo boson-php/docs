@@ -17,7 +17,7 @@ $appConfig = new Boson\ApplicationCreateInfo(
 
 The value is optional and can be used for user needs, as well as for internal ones.
 
-> For example as a [WindowClass (WNDCLASS.lpszClassName)](https://learn.microsoft.com/en-us/windows/win32/learnwin32/creating-a-window#window-classes)
+> For example, as a [WindowClass (WNDCLASS.lpszClassName)](https://learn.microsoft.com/en-us/windows/win32/learnwin32/creating-a-window#window-classes)
 > identifier on Windows OS.
 
 
@@ -72,12 +72,12 @@ $appConfig = new Boson\ApplicationCreateInfo(
 > development `php.ini` settings)
 {.note}
 
-> The debug mode settings also affects the default settings of child
+> The debug mode settings also affect the default settings of child
 > configurations, such as [developer tools](../05.webview/webview-configuration.md#dev-tools)
 > (if they are not set explicitly).
 
 
-## Application Library
+## Runtime Library
 
 Specifies the path to a custom
 [frontend library](https://github.com/boson-php/frontend-src/releases) that should
@@ -89,7 +89,7 @@ $appConfig = new Boson\ApplicationCreateInfo(
 );
 ```
 
-> In most cases this is not required and the library will be selected
+> In most cases this is not required, and the library will be selected
 > automatically based on the current operating system and CPU architecture.
 {.note}
 
@@ -126,3 +126,19 @@ $appConfig = new Boson\ApplicationCreateInfo(
     autorun: false, // Default is true
 );
 ```
+
+## Extensions
+
+You can explicitly specify a list of application extensions by passing an 
+`array` (`iterable`) in the `extensions` field.
+
+```php
+$appConfig = new Boson\ApplicationCreateInfo( 
+    extension: [
+        new ExampleApplicationExtension(),
+    ],
+);
+```
+
+> You can read more about extensions in the [application extensions](../03.application/application-extensions.md) section.
+> {.note}

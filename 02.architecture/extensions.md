@@ -231,7 +231,7 @@ By specifying a dependency, you **ensure** that the extension will be
 loaded in the correct order.
 
 > If you use interface `Boson\Extension\ExtensionInterface` instead of
-> `Boson\Extension\Extension` class, then aliases should be specified in the
+> `Boson\Extension\Extension` class, then dependencies should be specified in the
 > `$dependencies` property:
 > ```php
 > final class ExampleExtension implements ExtensionInterface

@@ -412,7 +412,7 @@ public static function getEventListeners(): array
         'click' => [ 
             // "clientX" property from "click" event passed as "x"
             'x' => 'clientX',
-            // "clientX" property from "click" event passed as "y"
+            // "clientY" property from "click" event passed as "y"
             'y' => 'clientY',
         ], 
     ];
@@ -427,7 +427,7 @@ component programmatically.
 By default, it is passed to the constructor as the first argument.
 
 ```php
-use Boson\WebView\Api\WebComponents\ReactiveContext;
+use Boson\WebView\Api\WebComponents\Context\ReactiveContext;
 use Boson\WebView\WebView;
 
 class MyExampleComponent
@@ -470,7 +470,7 @@ class MyExampleComponent implements HasMethodsInterface
 
     public function update(): void
     {
-        if (!$this->ctx->content->html === '') {
+        if ($this->ctx->content->html === '') {
             $this->ctx->content->html = '<b>Hello World!</b>';
         }
     }

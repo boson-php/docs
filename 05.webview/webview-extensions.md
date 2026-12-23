@@ -24,7 +24,7 @@ new Boson\WebView\WebViewCreateInfo(
         with: [ new ExampleCustomExtension() ],
         except: [ ExampleDisabledExtension::class ],
     ),
-),
+);
 ```
 
 You can completely disable all available extensions by specifying an empty list:
@@ -35,4 +35,4 @@ new Boson\WebView\WebViewCreateInfo(extensions: []);
 
 Boson application includes a list of both built-in extensions (defined in
 `Boson\WebView\WebViewCreateInfo::DEFAULT_WEBVIEW_EXTENSIONS` constant) and
-external ones that can be installed separately using `composer install <ext-name>`.
+external ones that can be installed separately using `composer require <ext-name>`.

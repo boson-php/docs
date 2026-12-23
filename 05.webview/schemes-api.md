@@ -65,7 +65,7 @@ requests to this protocol (to this scheme).
 use Boson\WebView\Api\Schemes\Event\SchemeRequestReceived;
 
 $app = new Boson\Application(new Boson\ApplicationCreateInfo(
-    // List of intecpted schemes
+    // List of intercepted schemes
     schemes: [ 'test' ],
 ));
 
@@ -108,7 +108,7 @@ response from a resource.
 
 ```php
 $app->on(function (SchemeRequestReceived $e): void {
-    $e->response = new Boson\Http\Response(
+    $e->response = new Boson\Component\Http\Response(
         body: 'Hello World!',
     );
 });
@@ -118,7 +118,7 @@ Or a more complex response example:
 
 ```php
 $app->on(function (SchemeRequestReceived $e): void {
-    $e->response = new Boson\Http\Response(
+    $e->response = new Boson\Component\Http\Response(
         body: json_encode(['error' => 'Something went wrong']),
         headers: ['content-type' => 'application/json'],
         status: 404,
@@ -130,8 +130,8 @@ Or using specific `JsonResponse` response instance:
 
 ```php
 $app->on(function (SchemeRequestReceived $e): void {
-    $e->response = new Boson\Http\JsonResponse(
-        body: ['error' => 'Something went wrong'],
+    $e->response = new Boson\Component\Http\JsonResponse(
+        data: ['error' => 'Something went wrong'],
         status: 404,
     );
 });
@@ -157,9 +157,9 @@ processing of user schemes registered
 ```php
 class SchemeRequestReceived<WebView> 
 {
-    public readonly Boson\Http\RequestInterface $request;
+    public readonly Boson\Contracts\Http\RequestInterface $request;
     
-    public ?Boson\Http\ResponseInterface $response = null;
+    public ?Boson\Contracts\Http\ResponseInterface $response = null;
 }
 ```
 

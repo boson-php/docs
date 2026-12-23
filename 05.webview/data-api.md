@@ -83,10 +83,10 @@ $app->webview->url = 'https://nesk.me';
 > ```
 {.warning}
 
-> WebView also provides a more convenient way (facade method `get()`) 
+> WebView also provides a more convenient way (facade method `data()`) 
 > to get arbitrary data from document.
 > 
-> Just use `WebView::get()` instead of get method
+> Just use `WebView::data()` instead of get method
 > from `WebView::$data`.
 >
 > ```php
@@ -98,7 +98,7 @@ $app->webview->url = 'https://nesk.me';
 > ```php
 > $js = 'document.location';
 >
-> $webview->get($js);
+> $webview->data($js);
 > ```
 {.note}
 
@@ -112,7 +112,7 @@ cause timeout errors and call termination.
 
 For example, if you try to use a deferred call, receiving it synchronously
 ```php
-$app->webview->get('fetch("https://very-slow-client/request.json")');
+$app->webview->data('fetch("https://very-slow-client/request.json")');
 //
 // Boson\WebView\Api\Data\Exception\StalledRequestException: 
 //    Request "fetch(\"https://very-slow-client/request.json\")" 
@@ -128,7 +128,7 @@ on the query explicitly by passing the timeout (in seconds) as the
 second argument.
 
 ```php
-$result = $app->webview->get('very_long_function()', timeout: \INF);
+$result = $app->webview->data('very_long_function()', timeout: \INF);
 ```
 
 ## Async Access

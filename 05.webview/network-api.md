@@ -103,7 +103,7 @@ possible options of enum `Boson\WebView\Api\Network\NetworkEffectiveType`:
 - `NetworkEffectiveType::VerySlow` – Means a very slow connection; between GPRS and slow 2g.
 - `NetworkEffectiveType::Slow` – Means a slow connection; approximately corresponds to 2g connection.
 - `NetworkEffectiveType::Medium` – Means a medium connection; approximately corresponds to 3g connection.
-- `NetworkEffectiveType::Fast` – Means a medium connection; approximately corresponds to 4g/LTE connection.
+- `NetworkEffectiveType::Fast` – Means a fast connection; approximately corresponds to 4g/LTE connection.
 - `NetworkEffectiveType::Other` – Means that this information is not available.
 
 ```php

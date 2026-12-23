@@ -95,7 +95,7 @@ Controls whether the default context menu (right mouse button) is enabled.
 
 ```php
 $webviewConfig = new Boson\WebView\WebViewCreateInfo( 
-    contextMenu: true, // Default is false
+    contextMenu: true, // Default is null
 );
 ```
 

@@ -19,7 +19,7 @@ $app = new Boson\Application();
 $webview = $app->webview;
 ```
 
-> Behavior is similar to the <span term="main window">main window</spanspan>:
+> Behavior is similar to the <span term="main window">main window</span>:
 > 
 > If you try to access the `$webview` property after the all windows 
 > has been closed, a `NoDefaultWindowException` will be thrown.
@@ -100,10 +100,10 @@ if ($webview->state === Boson\WebView\WebViewState::Loading) {
 ```
 
 This property will contain one of the possible values of
-`Boson\WebView\State` enum.
+`Boson\WebView\WebViewState` enum.
 
 ```php
-enum State
+enum WebViewState
 {
     /**
      * Navigation to a new URL.

@@ -76,14 +76,14 @@ class WebViewFaviconChanged<WebView>
 
 ## Message Received Event
 
-An `Boson\WebView\Event\WebViewMessageReceived` intention to
+An `Boson\WebView\Event\WebViewMessageReceived` event to
 [receive message](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)
 from the webview.
 
 ```php
 class WebViewMessageReceived<WebView> 
 {
-    public readonly string $message;
+    public string $message;
 
     public function ack(): void;
 }
@@ -106,7 +106,7 @@ webview's URL (navigating to passed URL).
 ```php
 class WebViewNavigating<WebView> 
 {
-    public readonly string $url;
+    public readonly Boson\Contracts\Uri\UriInterface $url;
     public readonly bool $isNewWindow;
     public readonly bool $isRedirection;
     public readonly bool $isUserInitiated;
@@ -132,7 +132,7 @@ intention has not been cancelled.
 ```php
 class WebViewNavigated<WebView> 
 {
-    public readonly string $url;
+    public readonly Boson\Contracts\Uri\UriInterface $url;
 }
 ```
 

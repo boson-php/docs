@@ -24,7 +24,7 @@ new Boson\ApplicationCreateInfo(
         with: [ new ExampleCustomExtension() ],
         except: [ ExampleDisabledExtension::class ],
     ),
-),
+);
 ```
 
 You can completely disable all available extensions by specifying an empty list:
@@ -35,7 +35,7 @@ new Boson\ApplicationCreateInfo(extensions: []);
 
 Boson application includes a list of both built-in extensions (defined in
 `Boson\ApplicationCreateInfo::DEFAULT_APPLICATION_EXTENSIONS` constant) and
-external ones that can be installed separately using `composer install <ext-name>`.
+external ones that can be installed separately using `composer require <ext-name>`.
 
 
 

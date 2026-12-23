@@ -48,7 +48,7 @@ echo $app->cpu->arch;
 ## Common Info
 
 To get information about the CPU name and cores count, use the `name`,
-`physicalCores` and `logicalCores` properties.
+`cores` and `threads` properties.
 
 You also have access to optional (may contain `null`) information about 
 the CPU vendor.
@@ -57,8 +57,8 @@ the CPU vendor.
 $app = new Boson\Application();
 
 echo $app->cpu->name . "\n";
-echo $app->cpu->physicalCores . "\n";
-echo $app->cpu->logicalCores . "\n";
+echo $app->cpu->cores . "\n";
+echo $app->cpu->threads . "\n";
 echo ($app->cpu->vendor ?? '~') . "\n";
 
 //

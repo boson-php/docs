@@ -114,3 +114,35 @@ composer require boson-php/compiler --dev
 > execution, so it is recommended to include it as a `--dev` package.
 {.note}
 
+
+## Agent Skills
+
+Boson components come with a set of `boson-*` [Agent Skills](https://agentskills.io)
+for coding agents such as Claude Code and Codex, so an agent can use the
+components, bridges and the compiler the way the installed version expects.
+
+Install the [llm/skills](https://github.com/roxblnfk/skills) Composer plugin:
+
+```shell
+composer require --dev llm/skills
+```
+
+On every `composer install` and `update` the plugin copies the skills of the
+project's packages into `.agents/skills/`, so they match the installed version
+of Boson.
+
+Most of the components arrive through other packages (for example, through
+the `boson-php/runtime`), so trust them: add the `boson-php/*` pattern to
+the `skills.json` file next to the `composer.json`, then run
+the `composer skills:update` command.
+
+```json
+{
+    "dependencies": {
+        "composer": {
+            "trusted": ["boson-php/*"]
+        }
+    }
+}
+```
+

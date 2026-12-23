@@ -58,7 +58,7 @@ $config = new Boson\ApplicationCreateInfo(
     /* ...application configuration */
     window: new Boson\Window\WindowCreateInfo(
         /* ...window configuration */
-        webview: new Boson\Webview\WebviewCreateInfo(
+        webview: new Boson\WebView\WebViewCreateInfo(
             /* ...webview configuration */
         ),
     ),

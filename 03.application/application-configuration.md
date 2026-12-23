@@ -134,7 +134,7 @@ You can explicitly specify a list of application extensions by passing an
 
 ```php
 $appConfig = new Boson\ApplicationCreateInfo( 
-    extension: [
+    extensions: [
         new ExampleApplicationExtension(),
     ],
 );

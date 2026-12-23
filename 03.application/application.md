@@ -145,6 +145,6 @@ for comparison and conversion to scalars.
 
 ```php
 if ($app1->id->equals($app2->id)) {
-    echo sprintf('The %s app is equals to %s app', $app1, $app2);
+    echo sprintf('The %s app is equals to %s app', $app1->id, $app2->id);
 }
 ```

@@ -16,7 +16,7 @@ itself [using Composer](https://getcomposer.org/).
 After that, you should create a component that supports twig rendering.
 
 ```php
-use Boson\WebView\Api\WebComponents\ReactiveContext;
+use Boson\WebView\Api\WebComponents\Context\ReactiveContext;
 use Boson\WebView\Api\WebComponents\WebComponent;
 use Boson\WebView\WebView;
 use Twig\Environment;
@@ -65,7 +65,7 @@ components on demand.
 
 ```php
 use Boson\WebView\Api\WebComponents\Instantiator\WebComponentInstantiatorInterface;
-use Boson\WebView\Api\WebComponents\ReactiveContext;
+use Boson\WebView\Api\WebComponents\Context\ReactiveContext;
 use Boson\WebView\WebView;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
@@ -106,14 +106,17 @@ To determine that a different instantiator should be used, it can
 be specified in the webview configs.
 
 ```php
-$webComponentsConfig = new WebComponentsCreateInfo(
+$webComponentsConfig = new WebComponentsExtensionCreateInfo(
     instantiator: new TwigComponentInstantiator(),
 );
 
 $applicationConfig = new ApplicationCreateInfo(
     window: new WindowCreateInfo(
         webview: new WebViewCreateInfo(
-            webComponents: $webComponentsConfig,
+            extensions: [
+                ...WebViewCreateInfo::DEFAULT_WEBVIEW_EXTENSIONS,
+                new WebComponentsExtension($webComponentsConfig),
+            ],
         ),
     ),
 );

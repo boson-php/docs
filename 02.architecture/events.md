@@ -112,9 +112,9 @@ $app->addEventListener(ApplicationStopping::class, function ($e) {
 
 ## Listener Provider
 
-Each core class such as [Application](../03.application-apis/application.md),
-[Window](../04.window-apis/window.md) and [WebView](../05.webview-apis/webview.md) exposes a 
-method `EventListenerProviderInterface::on()` that 
+Each core class such as [Application](../03.application/application.md),
+[Window](../04.window/window.md) and [WebView](../05.webview/webview.md) exposes a 
+method `on()` that 
 provides a simpler and more convenient way to subscribe to events.
 
 ### Simple Listen Events

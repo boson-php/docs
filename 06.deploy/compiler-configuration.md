@@ -201,7 +201,7 @@ the possible platforms: `windows`, `macos`, `linux`.
 > By default, the directory (`output`) for this target is generated from the
 > name and architecture: 
 > - `./windows/amd64` for `"type": "windows", "arch": "amd64"`
-> - or `./macos/arm64` for `type: "macos", "arch": "arm64"`
+> - or `./macos/aarch64` for `"type": "macos", "arch": "arm64"`
 {.note}
 
 
@@ -354,6 +354,8 @@ interface:
 use Boson\Component\Compiler\Configuration;
 use Boson\Component\Compiler\Target\TargetFactoryInterface;
 use Boson\Component\Compiler\Target\Target;
+use Boson\Component\Compiler\Workflow\Task;
+use Boson\Component\Compiler\Workflow\Task\CopyFileTask;
 
 final readonly class CustomTargetFactory implements TargetFactoryInterface
 {
@@ -391,7 +393,7 @@ final readonly class CustomTarget extends Target
 
 ## Build Directory
 
-The `build` configuration section will contain the path to the 
+The `output` configuration section will contain the path to the 
 output directory.
 
 The **relative** path is specified in which all assembly files and the
@@ -399,7 +401,7 @@ result of the assembly itself will be placed.
 
 ```json5
 {
-    "build": "./var/build",
+    "output": "./var/build",
     // ...
 }
 ```
@@ -407,15 +409,15 @@ result of the assembly itself will be placed.
 > If the field is not specified, the `"build"` directory will be used.
 > ```json5
 > {
->     "build": "./build" // default value
+>     "output": "./build" // default value
 > }
 > ```
 {.note}
 
 
-> Please note that the final directory is generated from `build`
+> Please note that the final directory is generated from `output`
 > + `target[x].output` fields.
-{.warning}`
+{.warning}
 
 
 ## Embedded Files
@@ -535,7 +537,6 @@ an expression must start and end with the `/` characters.
 
 > The field only checks the file **name**, not the file path.
 {.warning}
-</procedure>
 
 > To exclude from the selection by names, use the `"not-name"` field 
 > with the same capabilities as `"name"` field.

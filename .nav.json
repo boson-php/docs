@@ -1,7 +1,7 @@
 [
   {
     "title": "Getting Started",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/gutter/run_dark.svg",
+    "icon": "/icon/getting_started.svg",
     "pages": [
       "01.getting-started/introduction.md",
       "01.getting-started/installation.md",
@@ -11,7 +11,7 @@
   },
   {
     "title": "Architecture",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/hierarchy/classHierarchy_dark.svg",
+    "icon": "/icon/architecture.svg",
     "pages": [
       "02.architecture/configuration.md",
       "02.architecture/events.md",
@@ -20,7 +20,7 @@
   },
   {
     "title": "Application",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/runConfigurations/application_dark.svg",
+    "icon": "/icon/application.svg",
     "pages": [
       "03.application/application.md",
       "03.application/application-configuration.md",
@@ -34,7 +34,7 @@
   },
   {
     "title": "Window",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/nodes/desktop_dark.svg",
+    "icon": "/icon/window.svg",
     "pages": [
       "04.window/window.md",
       "04.window/window-configuration.md",
@@ -44,7 +44,7 @@
   },
   {
     "title": "WebView",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/javaee/webModuleGroup_dark.svg",
+    "icon": "/icon/webview.svg",
     "pages": [
       "05.webview/webview.md",
       "05.webview/webview-configuration.md",
@@ -62,7 +62,7 @@
   },
   {
     "title": "Deployment",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/build/build_dark.svg",
+    "icon": "/icon/deployment.svg",
     "pages": [
       "06.deploy/compiler-introduction.md",
       "06.deploy/compiler-configuration.md",
@@ -71,7 +71,7 @@
   },
   {
     "title": "Components",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/nodes/module_dark.svg",
+    "icon": "/icon/components.svg",
     "pages": [
       "07.components/http.md",
       "07.components/uri.md",
@@ -86,7 +86,7 @@
   },
   {
     "title": "Framework Integrations",
-    "icon": "https://intellij-icons.jetbrains.design/icons/CidrProjectModelIcons/icons/expui/framework_dark.svg",
+    "icon": "/icon/framework.svg",
     "pages": [
       "08.integrations/symfony-adapter.md",
       "08.integrations/laravel-adapter.md",
@@ -95,14 +95,14 @@
   },
   {
     "title": "Examples",
-    "icon": "https://intellij-icons.jetbrains.design/icons/AllIcons/expui/nodes/generatedTestRoot_dark.svg",
+    "icon": "/icon/example.svg",
     "pages": [
       "09.examples/twig-components.md"
     ]
   },
   {
     "title": "Community",
-    "icon": "https://intellij-icons.jetbrains.design/icons/DatabaseIcons/icons/expui/userGroup_dark.svg",
+    "icon": "/icon/community.svg",
     "pages": [
       "10.community/contribution.md",
       "10.community/license.md"

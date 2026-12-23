@@ -34,8 +34,8 @@ $cpu = CentralProcessor::createFromGlobals();
 echo 'Architecture: ' . $cpu->arch . "\n";
 echo 'Name: ' . $cpu->name . "\n";
 echo 'Vendor: ' . ($cpu->vendor ?? '~') . "\n";
-echo 'Physical Cores: ' . $cpu->physicalCores . "\n";
-echo 'Logical Cores: ' . $cpu->logicalCores . "\n";
+echo 'Physical Cores: ' . $cpu->cores . "\n";
+echo 'Logical Cores: ' . $cpu->threads . "\n";
 echo 'Instruction Sets: ' . implode(', ', $cpu->instructionSets);
 ```
 
@@ -144,7 +144,7 @@ if ($cpu->isSupports(InstructionSet::AVX2)) {
 - `InstructionSet::POPCNT` – Population Count
 - `InstructionSet::F16C` – 16-bit Floating-Point Conversion
 
-** ARM / ARM64 (aarch64)**
+**ARM / ARM64 (aarch64)**
 
 > There is currently no support for checking instructions for this platform
 {.warning}

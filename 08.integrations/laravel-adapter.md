@@ -15,7 +15,7 @@ composer require boson-php/laravel-provider
 Then run the command:
 
 ```shell
-php artisan vendor:publish --provider=Boson\Bridge\Laravel\Provider\LaravelServiceProvider
+php artisan vendor:publish --provider="Boson\Bridge\Laravel\Provider\LaravelServiceProvider"
 ```
 
 This command will copy the `octane.php` configuration file to the `config` directory and add the `boson` file to your base path. Then run the command:
@@ -93,7 +93,7 @@ $app->on(function (SchemeRequestReceived $e) use ($laravel): void {
     $e->response = $laravel->createResponse($laravelResponse);
     
     //
-    // $kernel->terminate($symfonyRequest, $symfonyResponse);
+    // $kernel->terminate($laravelRequest, $laravelResponse);
     // $app->terminate();
     //
 });

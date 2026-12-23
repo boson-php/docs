@@ -24,7 +24,7 @@ new Boson\Window\WindowCreateInfo(
         with: [ new ExampleCustomExtension() ],
         except: [ ExampleDisabledExtension::class ],
     ),
-),
+);
 ```
 
 You can completely disable all available extensions by specifying an empty list:
@@ -35,4 +35,4 @@ new Boson\Window\WindowCreateInfo(extensions: []);
 
 Boson application includes a list of both built-in extensions (defined in
 `Boson\Window\WindowCreateInfo::DEFAULT_WINDOW_EXTENSIONS` constant) and
-external ones that can be installed separately using `composer install <ext-name>`.
+external ones that can be installed separately using `composer require <ext-name>`.

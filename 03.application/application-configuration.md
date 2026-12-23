@@ -141,4 +141,4 @@ $appConfig = new Boson\ApplicationCreateInfo(
 ```
 
 > You can read more about extensions in the [application extensions](../03.application/application-extensions.md) section.
-> {.note}
+{.note}

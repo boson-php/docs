@@ -43,7 +43,7 @@ $app = new Application(new ApplicationCreateInfo(
 
 // Create PSR-7 HTTP adapter
 $psr7 = new Psr7HttpAdapter(
-    requests: new YourVendorPsr17ServerRequestFactory(),
+    requestFactory: new YourVendorPsr17ServerRequestFactory(),
 );
 
 // Subscribe to receive a request

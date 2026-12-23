@@ -36,8 +36,8 @@ flowchart LR
     Authority --> |&nbsp;port&nbsp;| Port
     UserInfo --> |&nbsp;user&nbsp;| User
     UserInfo --> |&nbsp;password&nbsp;| Password
-    Path --> |"&nbsp;sements[0]&nbsp;"| Segment1
-    Path --> |"&nbsp;sements[1]&nbsp;"| Segment2
+    Path --> |"&nbsp;segments[0]&nbsp;"| Segment1
+    Path --> |"&nbsp;segments[1]&nbsp;"| Segment2
     Query --> |"&nbsp;parameters[0]&nbsp;"| Parameter1
     Query --> |"&nbsp;parameters[1]&nbsp;"| Parameter2
     Parameter1 --> |&nbsp;key&nbsp;| Parameter1Key
@@ -91,7 +91,7 @@ inside the `Uri`.
   host (and other URI components) is not defined in the URI.
 - `$uri->path` – Contains a path component.
 - `$uri->query` – Contains a query component.
-- `$uri->fragment` – Contains a path component. May be `null` if the fragment
+- `$uri->fragment` – Contains a fragment component. May be `null` if the fragment
   is not defined in the URI.
 
 ```php
@@ -218,7 +218,7 @@ echo $uri->scheme . "\n";
 
 Since the `Scheme` class implements behavior similar to
 [PHP enums](https://www.php.net/manual/ru/language.types.enumerations.php),
-you also have access to the `from(), `tryFrom()` and `cases()` methods.
+you also have access to the `from()`, `tryFrom()` and `cases()` methods.
 
 > Due to many technical limitations of the PHP (for example,
 > [unable to use properties](https://externals.io/message/126332),
@@ -317,7 +317,7 @@ use Boson\Component\Uri\Component\Scheme;
 echo new Scheme('Boson'); // boson
 ```
 
-> The `Boson`s constructor is case-sensitive. Scheme value will be lowercased.
+> The `Scheme`s constructor is case-insensitive. Scheme value will be lowercased.
 
 
 ### Scheme Comparison

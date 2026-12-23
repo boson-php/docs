@@ -401,7 +401,7 @@ use Boson\Component\Http\Component\Method;
 echo new Method('PROPFIND'); // PROPFIND
 ```
 
-> The `Method`s constructor is case-sensitive. Name will be uppercased.
+> The `Method`s constructor is case-insensitive. Name will be uppercased.
 
 Note that the [safety](../07.components/http.md#method-safety) and
 [idempotency](../07.components/http.md#method-idempotency) properties
@@ -515,7 +515,7 @@ HTTP cases:
 - `StatusCode::AlreadyReported` – 208 Already Reported
 - `StatusCode::TransformationApplied` – 214 Transformation Applied
 - `StatusCode::ImUsed` – 226 IM Used
-- `StatusCode::MiscellaneousPersistentWarning` – 299 Miscellaneous Persistent Warnin
+- `StatusCode::MiscellaneousPersistentWarning` – 299 Miscellaneous Persistent Warning
 - `StatusCode::MultipleChoices` – 300 Multiple Choices
 - `StatusCode::MovedPermanently` – 301 Moved Permanently
 - `StatusCode::Found` – 302 Found
@@ -581,7 +581,7 @@ you also have access to the `from()`, `tryFrom()` and `cases()` methods.
 {.warning}
 
 ```php
-use Boson\Component\Http\Component\Method;
+use Boson\Component\Http\Component\StatusCode;
 
 echo StatusCode::from(418);
 // 418 I’m A Teapot

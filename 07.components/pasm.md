@@ -72,14 +72,16 @@ const SIGNATURE = 'int32_t(*)()';
 // you can use, for example:
 //  - https://godbolt.org/
 //
-const CODE = "\xB8\x01\x00\x00\x00" // mov eax, 0x1 
-           . "\x0F\xA2"             // cpuid        
-           . "\xc3"                 // ret 
+const CODE = "\x53"                 // push rbx (cpuid overwrites it)
+           . "\xB8\x01\x00\x00\x00" // mov eax, 0x1
+           . "\x0F\xA2"             // cpuid
+           . "\x5B"                 // pop rbx
+           . "\xC3";                // ret
 
 /**
  * Compiled function
  *
- * @var callable(): int<−2147483648, 2147483647> $function
+ * @var callable(): int<-2147483648, 2147483647> $function
  */
 $function = $executor->compile(SIGNATURE, CODE);
 
@@ -98,7 +100,7 @@ $function = $executor->compile(SIGNATURE, CODE);
 //  - Extended family (bits 27–20)
 //  - Reserved (bits 31-28)
 //
-$eax = $result();
+$eax = $function();
 
 $stepping   = $eax & 0x0F;
 $model      = ($eax >> 4)  & 0x0F;

@@ -38,7 +38,7 @@ information about the operating system.
 - `$os->family` – Family this operating system belongs to.
   > More detailed information about the family is [described below](../07.components/os-info.md#os-families).
 - `$os->standards` – List of standards supported by the operating system.
-  > More detailed information about the family is [described below](../07.components/os-info.md#standards-support).
+  > More detailed information about the standards is [described below](../07.components/os-info.md#standards-support).
 
 
 ```php
@@ -291,7 +291,7 @@ use Boson\Component\OsInfo\Standard;
 echo Standard::from('posix');
 // POSIX
 
-echo Standardv::from('wtf');
+echo Standard::from('wtf');
 // Uncaught ValueError: "wtf" is not a valid backing value for
 // enum-like Boson\Component\OsInfo\Standard
 

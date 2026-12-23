@@ -132,8 +132,9 @@ the `SpecializedBodyDecoderInterface`:
 {.note}
 
 ```php
+use Boson\Component\Http\Body\BodyDecoderFactory;
 use Boson\Component\Http\Body\SpecializedBodyDecoderInterface;
-use Boson\Component\Http\Request;
+use Boson\Contracts\Http\RequestInterface;
 
 class JsonBodyDecoder implements SpecializedBodyDecoderInterface
 {

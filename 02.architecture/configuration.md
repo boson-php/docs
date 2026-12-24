@@ -34,7 +34,7 @@ sections of the documentation.
 
 Boson's configuration system is built on a clear and logical hierarchy. At the 
 top level, you define global application settings (`ApplicationCreateInfo`) 
-— things like the app name, threads count, debug mode, and general behavior.
+— things like the app name, debug mode, and general behavior.
 
 Nested within those are window-specific configurations (`WindowCreateInfo`), 
 where you can control properties such as dimensions, resizability, title, and more. 

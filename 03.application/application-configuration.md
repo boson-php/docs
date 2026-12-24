@@ -40,22 +40,6 @@ on the [Schemes API](../05.webview/schemes-api.md) page.
 > when attempting to access a resource located at an address with this protocol.
 
 
-## Threads Count
-
-Specifies the number of physical threads for the webview applications (not PHP). 
-This affects how many concurrent operations your webviews can handle.
-
-```php
-$appConfig = new Boson\ApplicationCreateInfo( 
-    threads: 4, // Default is null
-);
-```
-
-> If the value is not specified (defined as `null`), the number of
-> threads will correspond to the number of cores in the CPU.
-{.note}
-
-
 ## Debug Mode
 
 Enables or disables debug features, like dev tools and logging. When enabled,

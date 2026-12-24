@@ -121,31 +121,6 @@ $directory = $app->dialog->selectDirectory(
 );
 ```
 
-## Select Multiple Directories
-
-If you need to select multiple directories, you should use the `selectDirectories`
-method. The method always returns an `array` of the selected directories, and 
-if selection process is canceled, the array will be **empty**.
-
-```php
-$app = new Boson\Application();
-
-foreach ($app->dialog->selectDirectories() as $directory) {
-    echo 'Directory: ' . $directory . "\n";
-}
-```
-
-Just like with [single file selection](../03.application/dialog-api.md#select-a-file), 
-this method takes two optional arguments with a `$directory` and a `$filter`.
-
-```php
-$app = new Boson\Application();
-
-$directories = $app->dialog->selectDirectories(
-    directory: '/expected/directory',
-);
-```
-
 ## Open File
 
 You can open any address (URI or file) using a registered program. For example, 

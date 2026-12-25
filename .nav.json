@@ -81,7 +81,8 @@
       "07.components/os-info.md",
       "07.components/cpu-info.md",
       "07.components/pasm.md",
-      "07.components/weak-types.md"
+      "07.components/weak-types.md",
+      "07.components/container.md"
     ]
   },
   {

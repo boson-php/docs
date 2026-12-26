@@ -45,6 +45,39 @@ $function = $executor->compile(/* signature */, /* code */);
 > function, the associated memory will also be automatically cleared.
 {.note}
 
+> **Do not** call the function from a destructor. 
+>
+> At the end of the script (!), PHP destroys all remaining objects in its own order,
+> regardless of the dependencies between them. By the time the destructor is
+> called, PHP may have already cleared the memory allocated for the function.
+{.warning}
+
+```php
+class Example
+{
+    public function __construct(
+        private mixed $function,
+    ) {}
+
+    public function __destruct()
+    {
+        ($this->function)(); // Error: the function is already destroyed
+    }
+}
+
+$function = $executor->compile(/* signature */, /* code */);
+
+$examples = [new Example($function)];
+```
+
+Calling the function from a destructor is only allowed if you guarantee that the 
+object is destroyed before the function, that is, you destroy it manually.
+
+```php
+// The destructor is called here, while the function still exists
+unset($examples);
+```
+
 ## AMD64 (x86_64) Example
 
 Below is an example for getting information about the CPU using the 

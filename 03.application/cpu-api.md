@@ -47,11 +47,8 @@ echo $app->cpu->arch;
 
 ## Common Info
 
-To get information about the CPU name and cores count, use the `name`,
-`cores` and `threads` properties.
-
-You also have access to optional (may contain `null`) information about 
-the CPU vendor.
+To get information about the CPU name, vendor and cores count, use the
+`name`, `vendor`, `cores` and `threads` properties.
 
 ```php
 $app = new Boson\Application();
@@ -59,7 +56,7 @@ $app = new Boson\Application();
 echo $app->cpu->name . "\n";
 echo $app->cpu->cores . "\n";
 echo $app->cpu->threads . "\n";
-echo ($app->cpu->vendor ?? '~') . "\n";
+echo $app->cpu->vendor . "\n";
 
 //
 // Expected output:

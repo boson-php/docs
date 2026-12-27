@@ -47,24 +47,23 @@ echo $app->os->family;
 
 ## Common Info
 
-To get information about the OS name and version, use the `name` and `version` 
-properties.
+To get information about the OS name, use the `name` property.
 
 You also have access to optional (may contain `null`) information about 
-the OS edition and codename.
+the OS version, edition and codename.
 
 ```php
 $app = new Boson\Application();
 
 echo $app->os->name . "\n";
-echo $app->os->version . "\n";
+echo ($app->os->version ?? '~') . "\n";
 echo ($app->os->edition ?? '~') . "\n";
 echo ($app->os->codename ?? '~') . "\n";
 
 //
 // Expected output:
 //
-//   Windows 11 Pro
+//   Windows 11
 //   10.0.26100
 //   Professional
 //   24H2

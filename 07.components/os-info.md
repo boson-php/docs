@@ -2,8 +2,7 @@
 
 The OS Info component provides a robust and flexible way to detect and work with
 operating system information in your applications. It offers a comprehensive 
-set of features for identifying operating systems, their families, and 
-supported standards.
+set of features for identifying operating systems and their families.
 
 > This component already included in the `boson-php/runtime`,
 > so no separate installation is required when using the runtime.
@@ -30,15 +29,14 @@ The `OperatingSystem` contains a number of properties that provide
 information about the operating system.
 
 - `$os->name` – Name of the operating system.
-- `$os->version` – Version of the operating system.
+- `$os->version` – Version of the operating system. May contain `null` if
+  the information is not available.
 - `$os->codename` – Codename of the operating system. May contain `null` if 
    the information is not available.
 - `$os->edition` – Edition of the operating system. May contain `null` if
   the information is not available.
 - `$os->family` – Family this operating system belongs to.
   > More detailed information about the family is [described below](../07.components/os-info.md#os-families).
-- `$os->standards` – List of standards supported by the operating system.
-  > More detailed information about the standards is [described below](../07.components/os-info.md#standards-support).
 
 
 ```php
@@ -50,10 +48,9 @@ $os = OperatingSystem::createFromGlobals();
 // Access basic information
 echo 'Family: ' . $os->family . "\n";
 echo 'Name: ' . $os->name . "\n";
-echo 'Version: ' . $os->version . "\n";
+echo 'Version: ' . ($os->version ?? '~') . "\n";
 echo 'Codename: ' . ($os->codename ?? '~') . "\n";
 echo 'Edition: ' . ($os->edition ?? '~') . "\n";
-echo 'Standards: ' . implode(', ', $os->standards) . "\n";
 ```
 
 This code will output something like the following information
@@ -62,22 +59,20 @@ This code will output something like the following information
 
 ```
 Family: Windows
-Name: Windows 11 Pro
+Name: Windows 11
 Version: 10.0.26100
 Codename: 24H2
 Edition: Professional
-Standards: ~
 ```
 
 **Windows (without FFI)**
 
 ```
 Family: Windows
-Name: Windows NT
-Version: 10.0
+Name: Windows 11
+Version: 10.0.26100
 Codename: ~
 Edition: ~
-Standards: ~
 ```
 
 **Linux**
@@ -88,23 +83,20 @@ Name: Ubuntu
 Version: 24.04
 Codename: Noble Numbat
 Edition: ~
-Standards: POSIX
 ```
 
 **macOS**
 
 ```
 Family: Darwin
-Name: Darwin
-Version: 24.4.0
-Codename: ~
+Name: macOS
+Version: 15.4
+Codename: Sequoia
 Edition: ~
-Standards: POSIX
 ```
 
 > Please note that the information in macOS may not be accurate due 
 > to virtualization and testing issues.
-> Full implementation of macOS support is possible in the future.
 {.warning}
 
 
@@ -151,19 +143,20 @@ you also have access to the `from()`, `tryFrom()` and `cases()` methods.
 ```php
 use Boson\Component\OsInfo\Family;
 
-echo Family::from('windows');
+echo Family::from('Windows');
 // Windows
 
-echo Family::from('wtf');
-// Uncaught ValueError: "wtf" is not a valid backing value for
+echo Family::from('windows');
+// Uncaught ValueError: "windows" is not a valid backing value for
 // enum-like Boson\Component\OsInfo\Family
 
-echo Family::tryFrom('wtf'); 
-// null
+var_dump(Family::tryFrom('windows'));
+// NULL
 ```
 
-> Please note that the `from()` and `tryFrom()` methods
-> are **case-insensitive**.
+> Please note that the `from()` and `tryFrom()` methods are **case-sensitive**
+> and accept only the exact name of the family (the `name` property). To get a
+> family by a name in any case, use the `of()` method.
 {.note}
 
 ```php
@@ -183,6 +176,22 @@ foreach (Family::cases() as $family) {
 //   Solaris
 //   Darwin
 //
+```
+
+An unknown family is an error for the `from()` method. If this is not what you
+need, use the `of()` method, which returns a family with the given name. To check
+that the name belongs to one of the families listed above, use the
+`isBuiltin()` method. Both methods are case-insensitive.
+
+```php
+echo Family::of('linux');
+// Linux
+
+echo Family::of('Haiku');
+// Haiku
+
+var_dump(Family::isBuiltin('Haiku'));
+// bool(false)
 ```
 
 ### OS Family Name
@@ -225,7 +234,7 @@ flowchart LR
     Unix
     Linux --> Unix
     BSD --> Unix
-    Solaris --> BSD
+    Solaris --> Unix
     Darwin --> BSD
 ```
 
@@ -237,82 +246,7 @@ for inclusion any OS family in another one, you need to use the `is` method.
 if ($family->is(Family::BSD)) {
     // BSD and BSD-like, for example:
     //  - BSD
-    //  - Solaris
     //  - Darwin (macOS)
     //  - etc
 }
-```
-
-
-## Standards Support
-
-You can get the OS standards information from the OS information
-object (`$os->standards`).
-
-```php
-use Boson\Component\OsInfo\OperatingSystem;
-
-$standards = OperatingSystem::createFromGlobals()
-    ->standards;
-
-var_dump($standards);
-```
-
-In addition, the `OperatingSystem` instance supports the `isSupports()` 
-method to check for support of the specified standard.
-
-```php
-use Boson\Component\OsInfo\OperatingSystem;
-use Boson\Component\OsInfo\Standard;
-
-$os = OperatingSystem::createFromGlobals();
-
-// Check if OS supports a specific standard
-if ($os->isSupports(Standard::Posix)) {
-    // Standard is supported
-}
-```
-
-As you may have noticed, standards are also enum-like class, that implements 
-behavior similar to [PHP enums](https://www.php.net/manual/ru/language.types.enumerations.php).
-You also have access to the `from()`, `tryFrom()` and `cases()` methods.
-
-> Due to many technical limitations of the PHP (for example,
-> [unable to use properties](https://externals.io/message/126332),
-> [unable to define the `__toString()` method](https://externals.io/message/124991),
-> unable to override `from()` & `tryFrom()` methods, etc.),
-> this class cannot be implemented using the classic PHP enum.
-{.warning}
-
-
-```php
-use Boson\Component\OsInfo\Standard;
-
-echo Standard::from('posix');
-// POSIX
-
-echo Standard::from('wtf');
-// Uncaught ValueError: "wtf" is not a valid backing value for
-// enum-like Boson\Component\OsInfo\Standard
-
-echo Standard::tryFrom('wtf'); 
-// null
-```
-
-> Please note that the `from()` and `tryFrom()` methods
-> are **case-insensitive**.
-{.note}
-
-```php
-use Boson\Component\OsInfo\Standard;
-
-foreach (Standard::cases() as $standard) {
-    echo $standard . "\n";
-}
-
-//
-// Expected Output:
-//
-//   POSIX
-//
 ```

@@ -19,10 +19,10 @@ applications with web technologies — without the bloat.
 ## Requirements
 
 - Operating System:
-  - Windows 10+ (x86 or AMD64)
-  - MacOS 14+ (x86, AMD64 or ARM64)
-  - Linux (x86, AMD64 or ARM64)
-- PHP 8.4+
+  - Windows 10+ (AMD64)
+  - MacOS 14+ (AMD64 or ARM64)
+  - Linux (AMD64 or ARM64)
+- PHP 8.4+ (64-bit)
   > PHP is not required if you are building an executable 
   > from source. For development purposes only.
   - An `ext-ffi` extension
